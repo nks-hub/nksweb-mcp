@@ -4,7 +4,7 @@
 [![npm version](https://img.shields.io/npm/v/@nks-hub/nksweb-mcp.svg)](https://www.npmjs.com/package/@nks-hub/nksweb-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933.svg)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7+-3178c6.svg)](https://www.typescriptlang.org/)
-[![MCP SDK](https://img.shields.io/badge/MCP_SDK-1.27+-8b5cf6.svg)](https://modelcontextprotocol.io/)
+[![MCP SDK](https://img.shields.io/badge/MCP_SDK-1.32.2+-8b5cf6.svg)](https://modelcontextprotocol.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > MCP server for [NKS-Web CMS](https://nks-hub.cz): manage pages, articles, news, files, users and analytics from Claude Code or any MCP-compatible client.
@@ -57,7 +57,7 @@ npm install && npm run build
 
 ## Configuration
 
-Add to your `~/.claude/.mcp.json` or project-level MCP config:
+For Claude Code, add the server to `~/.claude.json` for all projects or to `.mcp.json` in the project root for one project.
 
 ```json
 {
@@ -231,7 +231,7 @@ Each tool needs the matching scope on the API key:
 
 ## Analytics parameters
 
-All analytics tools accept these optional parameters:
+All analytics tools accept date filters. Only pages, referrers and metric breakdowns accept `limit`.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -315,17 +315,17 @@ User: "Switch to the acme tenant"
 User: "Now list their pages"
 → nksweb_list_pages {}  (automatically targets acme)
 
-User: "Go back to default"
-→ nksweb_set_tenant { slug: "" }
+User: "Clear the current tenant selection"
+→ nksweb_set_tenant { slug: "" }  (select a tenant before the next request)
 ```
 
 ### Articles and news
 
 ```
 User: "Create an article about our new feature"
-→ nksweb_create_article { title: "Introducing Smart Search",
+→ nksweb_create_article { name: "Introducing Smart Search",
     url: "introducing-smart-search", status: 1,
-    content: "<p>We're excited to announce...</p>" }
+    description: "<p>Search now supports date filters.</p>" }
 
 User: "List all news items"
 → nksweb_list_news {}
@@ -341,8 +341,8 @@ User: "What settings does this tenant have?"
 → nksweb_list_settings {}
 
 User: "Add a redirect from /old-page to /new-page"
-→ nksweb_create_redirect { source: "/old-page", target: "/new-page",
-    statusCode: 301, isActive: true }
+→ nksweb_create_redirect { oldUrl: "old-page", newUrl: "/new-page",
+    statusCode: 301, active: true }
 
 User: "Show all contact form messages"
 → nksweb_list_messages {}
