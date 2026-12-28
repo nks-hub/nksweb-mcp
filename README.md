@@ -7,6 +7,25 @@
 [![MCP SDK](https://img.shields.io/badge/MCP_SDK-1.32.2+-8b5cf6.svg)](https://modelcontextprotocol.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> [!WARNING]
+> This package is retired and gets no further updates. NKS-Web CMS now contains its own MCP server with the same 49 tools, so no separate process is needed.
+
+Replace the `nksweb` entry of your MCP client with the address of your site and the same API key:
+
+```json
+{
+  "mcpServers": {
+    "nksweb": {
+      "type": "http",
+      "url": "https://your-site.example/api/v1/mcp",
+      "headers": { "X-Api-Key": "your-api-key" }
+    }
+  }
+}
+```
+
+If you stay on this package in HTTP mode, use 0.3.7. Versions 0.3.5 and 0.3.6 are affected by [GHSA-qww2-w986-gp4w](https://github.com/nks-hub/nksweb-mcp/security/advisories/GHSA-qww2-w986-gp4w).
+
 > MCP server for [NKS-Web CMS](https://nks-hub.cz): manage pages, articles, news, files, users and analytics from Claude Code or any MCP-compatible client.
 
 Requests an AI assistant can handle with it:
