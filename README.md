@@ -89,6 +89,23 @@ claude mcp add nksweb -e NKSWEB_URL=https://your-site.com -e NKSWEB_API_KEY=nks_
 | `NKSWEB_URL` | Yes | Base URL of the NKS-Web instance (e.g. `https://your-site.com`) |
 | `NKSWEB_API_KEY` | Yes | API key with appropriate scopes (prefix `nks_`) |
 
+## HTTP mode
+
+The server talks over stdio unless `MCP_TRANSPORT=http` is set. In HTTP mode every caller acts with the NKS-Web API key of the server, so the server listens on `127.0.0.1` and other machines need a token.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `MCP_HTTP_HOST` | `127.0.0.1` | Address to listen on. Any address other than loopback requires `MCP_HTTP_TOKEN` |
+| `MCP_HTTP_PORT` | `3000` | Port |
+| `MCP_HTTP_PATH` | `/mcp` | Endpoint path |
+| `MCP_HTTP_TOKEN` | none | At least 16 characters, for example from `openssl rand -hex 32`. Clients send it as `Authorization: Bearer <token>`. An empty value is a startup error |
+| `MCP_HTTP_ALLOWED_HOSTS` | none | Comma-separated host names accepted in addition to `localhost`. Requires `MCP_HTTP_TOKEN` |
+| `MCP_HTTP_ALLOWED_ORIGINS` | none | Comma-separated `Origin` values to accept. Requests with any other `Origin` get 403 |
+
+Behind a reverse proxy, set `MCP_HTTP_TOKEN` even when the server listens on `127.0.0.1`: the proxy makes remote callers look local.
+
+Versions 0.3.5 and 0.3.6 listened on every address and asked for no token. A deployment that relies on this has to set `MCP_HTTP_HOST` and `MCP_HTTP_TOKEN` after the update. Stdio needs no change.
+
 ## Usage
 
 Once configured, the MCP client sees the tools listed below and calls them when you ask about CMS content.

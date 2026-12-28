@@ -23,7 +23,7 @@ jobs:
 
       - run: npm ci
       - run: npm run build
-      - run: node --test tests/output-schemas.test.mjs
+      - run: node --test tests/*.test.mjs
 
   release:
     needs: build
