@@ -1,7 +1,7 @@
 {
   "name": "@nks-hub/nksweb-mcp",
-  "version": "0.3.7",
-  "description": "MCP server for NKS-Web CMS tenant management - manage pages, articles, news, redirects, users, and analytics via Claude Code",
+  "version": "0.3.8",
+  "description": "Retired: NKS-Web CMS has a built-in MCP server at /api/v1/mcp",
   "type": "module",
   "main": "build/server.js",
   "types": "build/server.d.ts",
